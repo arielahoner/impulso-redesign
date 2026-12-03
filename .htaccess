@@ -41,8 +41,8 @@ Options -Indexes
 
   # Bloquear archivos internos (documentos, git, configuración)
   RewriteRule (^|/)\.(?!well-known/) - [F,L]
-  # Excepción: los recursos descargables de las clases (flujo .json de n8n, textos .md) son públicos
-  RewriteRule ^recursos/[a-z0-9-]+\.(json|md|pdf)$ - [L]
+  # Excepción: los recursos descargables de las clases (flujo .json de n8n, textos .md/.txt, PDF, carpetas .zip) son públicos
+  RewriteRule ^recursos/[a-z0-9-]+\.(json|md|pdf|txt|zip)$ - [L]
   RewriteRule \.(md|mjs|ts|json|lock|log|sh|py|env|yml|yaml)$ - [F,L]
   RewriteRule ^contenido(/|$) - [F,L]
   RewriteRule ^api/config(\.example)?\.php$ - [F,L]

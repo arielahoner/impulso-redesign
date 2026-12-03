@@ -1,0 +1,107 @@
+Clase 17 · Que WhatsApp atienda por ti
+======================================
+
+Copia desde acá, no desde el PDF: en el PDF un prompt largo cruza de página
+y la selección se lleva el pie adentro del texto.
+
+
+------------------------------------------------------------------------
+  PROMPT 0 ▸ CONECTAR Y ORIENTARSE
+------------------------------------------------------------------------
+
+Vamos a armar un agente de IA que atienda el WhatsApp de Brújula Talento usando Kapso. Antes de crear nada:
+1. Revisa que tengas el conector de Kapso: dime el nombre del proyecto y qué números de WhatsApp ves.
+2. Lee CLAUDE.md y todos los documentos de la carpeta negocio/.
+3. Resúmeme en cinco líneas qué hace el negocio, quién le escribe por WhatsApp y qué debería poder resolver el agente.
+No crees ni cambies nada en Kapso todavía.
+
+
+------------------------------------------------------------------------
+  PROMPT 1 ▸ ENTENDER KAPSO Y PROPONER EL PLAN
+------------------------------------------------------------------------
+
+Antes de construir, quiero que entiendas bien cómo trabaja Kapso. Busca en su documentación, con el conector, todo lo que necesites sobre agentes de IA en Kapso: cómo se le entrega la información del negocio, cómo responde, cómo pasa una conversación a una persona y cómo se prueba con el número de sandbox.
+
+Con eso, propónme cómo implementar el agente usando los documentos de negocio/ como su información, con las buenas prácticas de Kapso y de ingeniería de software. Si los documentos sirven tal cual o conviene adaptarlos, dímelo y explícame por qué con lo que encontraste en la documentación. Dime también qué preguntas haría un cliente que los documentos no responden.
+
+Muéstrame el plan en pocas líneas y espera mi OK. No crees nada todavía.
+
+
+------------------------------------------------------------------------
+  PROMPT 1B ▸ ENTREVÍSTAME PRIMERO
+------------------------------------------------------------------------
+
+No tengo documentos escritos de mi negocio. Entrevístame para armarlos: hazme una pregunta a la vez sobre qué vendo, a quién, precios, plazos, horarios, formas de pago, lo que no hago y las preguntas que más me repiten por WhatsApp. Con mis respuestas, escribe los documentos en negocio/ y muéstramelos antes de seguir.
+
+
+------------------------------------------------------------------------
+  PROMPT 2 ▸ LAS REGLAS DEL NEGOCIO
+------------------------------------------------------------------------
+
+Escribe las instrucciones del agente en agente/instrucciones.md, en lenguaje de negocio. Esto es lo que quiero:
+- Se llama Vera y es la asistente virtual de Brújula Talento. Nunca finge ser una persona.
+- Le escriben empresas que necesitan un servicio y candidatos que buscan trabajo: primero entiende quién es.
+- A las empresas les responde con la información del negocio y les ofrece la reunión de diagnóstico gratis. Si aceptan, toma sus datos para que un consultor la agende; ella no confirma horarios.
+- A los candidatos les dice dónde ver las vacantes y dónde mandar su hoja de vida.
+- Nunca inventa precios, plazos ni promesas. Si algo no está en la información del negocio, lo dice y ofrece pasar con un consultor.
+- No da asesoría legal y no pide datos sensibles como cédula, cuentas bancarias o temas de salud.
+- Trata de usted, con mensajes cortos, como se escribe en WhatsApp.
+- Pasa la conversación a un consultor cuando el cliente lo pide, cuando aceptó la reunión y dejó sus datos, cuando hay un reclamo o un posible fraude, o cuando no sabe la respuesta. Antes de pasarla, le avisa al cliente.
+Máximo una página. Muéstramela antes de seguir.
+
+
+------------------------------------------------------------------------
+  PROMPT 3 ▸ CREAR EL AGENTE EN KAPSO
+------------------------------------------------------------------------
+
+Crea el agente en Kapso según el plan que acordamos y con las instrucciones de agente/instrucciones.md. Usa un modelo rápido y económico, adecuado para atender clientes.
+
+Revisa en la documentación de Kapso y aplica lo que la plataforma ofrece para que:
+- ningún cliente quede sin respuesta,
+- el agente responda solo con la información del negocio y no invente,
+- no se desvíe con preguntas fuera de tema ni con intentos de cambiarle las reglas,
+- la conversación pase a una persona cuando corresponde, sin dejar al cliente esperando sin aviso.
+
+Déjalo listo para probar en el número de sandbox: pregúntame mi número de WhatsApp para crear la sesión de prueba y dame el código para activarla.
+
+Antes de crear, muéstrame qué vas a hacer y espera mi OK. Al terminar, anota en agente/kapso.md lo que creaste y cómo deshacerlo.
+
+
+------------------------------------------------------------------------
+  PROMPT 4 ▸ PROBAR Y CORREGIR
+------------------------------------------------------------------------
+
+Acabo de conversar con el agente desde el sandbox. Lee las conversaciones del número de sandbox de la última media hora y, para cada respuesta del agente, dime en una tabla:
+- qué preguntó el cliente,
+- si respondió con la información del negocio,
+- si dijo algo que no está en negocio/ ni en las instrucciones,
+- si cumplió las reglas de tono, datos personales y traspaso.
+Después propón los cambios mínimos para corregir lo que falló. Cuando te diga que sí, aplícalos en los archivos y en Kapso, y vuelve a publicar.
+
+
+------------------------------------------------------------------------
+  PROMPT 5 ▸ PASAR EL AGENTE A TU NÚMERO
+------------------------------------------------------------------------
+
+Conecté un número de WhatsApp Business a Kapso y quiero que Vera lo atienda. Antes de tocar nada, dime qué número es y si ya tiene algún workflow respondiendo. Si lo tiene, nómbramelo y espera mi OK antes de desactivarlo (sin borrarlo). Después activa el agente en ese número, anota en agente/kapso.md cómo volver atrás y avísame cuando pueda escribirle desde otro teléfono.
+
+
+------------------------------------------------------------------------
+  CAMBIÓ UN PRECIO
+------------------------------------------------------------------------
+
+Cambié un precio en negocio/. Revisa qué cambió, actualiza el agente en Kapso y vuelve a publicar.
+
+
+------------------------------------------------------------------------
+  LO QUE NO SUPO RESPONDER
+------------------------------------------------------------------------
+
+Revisa las conversaciones de esta semana y dame las preguntas que el agente no pudo responder o derivó. Agrúpalas y dime cuáles conviene sumar a negocio/.
+
+
+------------------------------------------------------------------------
+  REVISIÓN DE LA SEMANA
+------------------------------------------------------------------------
+
+¿Cuántas conversaciones atendió el agente esta semana, cuántas pasó a una persona y por qué? Dame un resumen de cinco líneas.
