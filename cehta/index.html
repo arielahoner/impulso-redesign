@@ -177,9 +177,35 @@ tr:last-child td{border-bottom:0}
 .ax{stroke:var(--line);stroke-width:1}
 .axt{fill:var(--faint);font:13px var(--sans)}
 .cap{color:var(--dim);font-size:14.5px;margin-top:10px}
-.src{margin-top:14px;font-size:14px;color:var(--dim)}
+.src{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--faint)}
 .src summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .src p{color:var(--faint);line-height:1.5}
+.ticks{position:relative;height:18px;font-size:12.5px;color:var(--faint);margin-top:-2px;font-family:var(--mono)}
+.ticks span{position:absolute;top:0;white-space:nowrap}
+.ticks span:nth-child(1){left:0}.ticks span:nth-child(2){left:50%;transform:translateX(-50%)}.ticks span:nth-child(3){right:0}
+.flow{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--dim);line-height:1.45}
+.next{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:34px;padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:var(--bg2)}
+.next p{margin:0;color:var(--dim);font-size:15.5px;max-width:62ch}
+.next p b{color:var(--ink)}
+.next .btn{margin:0}
+/* levantamiento: perfil visual */
+.pf-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pf-tools span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.pf-lvls{display:grid;gap:12px;margin-top:18px}
+.pf-lvl{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:12px;font-size:14.5px;color:var(--dim)}
+.pf-lvl .bar{display:flex;align-items:center;gap:5px}
+.pf-lvl .bar i{display:block;flex:1;height:9px;border-radius:5px;background:var(--line)}
+.pf-lvl .bar i.on{background:var(--c)}
+.pf-lvl .bar b{flex:none;min-width:112px;text-align:right;color:var(--ink);font-weight:600;font-size:14.5px;margin-left:6px}
+.pf-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.pf-cols h4{margin:0 0 8px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pf-cols h4 small{color:var(--faint);font-weight:400;font-size:13.5px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips span{font-size:13.5px;padding:5px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.pf-notes{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.pf-notes li{font-size:14.5px;color:var(--dim);display:flex;gap:10px;line-height:1.4}
+.pf-notes li b{color:var(--ink);font-weight:600;white-space:nowrap}
+@media (max-width:600px){.pf-cols{grid-template-columns:1fr}.pf-lvl{grid-template-columns:76px 1fr}.pf-lvl .bar b{min-width:96px}}
 .steps3 a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:44px}
 .steps3 a:hover{color:var(--ink)}
 .bk td.r,.bk th.r{text-align:right;white-space:nowrap}
@@ -294,7 +320,7 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
           <div><span class="num" id="r-week"></span><span>horas a la semana</span></div>
           <div><span class="num" id="r-year"></span><span>horas al año (46 semanas)</span></div>
           <div><span class="num" id="r-fte"></span><span>personas a jornada completa de 42 horas</span></div>
-          <div><span class="num" id="r-val"></span><span id="r-val-l">pesos al año en tiempo liberado</span></div>
+          <div><span class="num" id="r-val"></span><span id="r-val-l">pesos al año, todo el grupo</span></div>
         </div>
         <h3 style="margin-top:26px">Supuestos</h3>
         <p class="note" style="margin-top:4px">Personas que participarían en el programa</p>
@@ -302,39 +328,42 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
         <div class="sl">
           <label for="hrs"><span>Horas que recupera cada persona a la semana</span><output id="hrs-o" for="hrs"></output></label>
           <input type="range" id="hrs" min="1" max="6" step="0.5" value="3">
-          <details class="src"><summary>¿De dónde sale este supuesto?</summary><p>De la encuesta nacional de la Reserva Federal de St. Louis (Bick, Blandin y Deming, 2025). Quienes usan IA generativa en su trabajo ahorran en promedio el 5,4% de su jornada, unas 2,2 horas en una semana de 40. Entre quienes la usan todos los días, uno de cada tres ahorra 4 horas o más. El programa apunta al uso diario, por eso partimos en 3 horas. En la valorización solo cuenta el 60% del grupo (la adopción). Las cifras reales se miden antes y después.</p></details>
+          <p class="src">Fuente: Reserva Federal de St. Louis (2025). Quien usa IA en su trabajo ahorra en promedio 2,2 h por semana; uno de cada tres usuarios diarios, 4 h o más.</p>
         </div>
         <div class="sl">
-          <label for="cost"><span>Lo que le cuesta al grupo una hora de trabajo (sueldo y cargas)</span><output id="cost-o" for="cost"></output></label>
-          <input type="range" id="cost" min="10000" max="60000" step="1000" value="25000">
+          <label for="cost"><span>Costo de una hora de trabajo del grupo (sueldo y cargas)</span><output id="cost-o" for="cost"></output></label>
+          <input type="range" id="cost" min="0" max="100" step="1" value="50" aria-describedby="cost-ticks">
+          <div class="ticks" id="cost-ticks"><span>0,5 UF</span><span>1,5 UF</span><span>4 UF</span></div>
         </div>
-        <p class="note">Cifras ilustrativas con supuestos editables. Las reales se miden en el levantamiento, antes y después.</p>
+        <p class="flow"><b>Esto se usa más adelante:</b> las personas pasan al Programa y las horas y el costo, a la Valorización.</p>
         <button class="link" id="reset" type="button">Volver a los valores iniciales</button>
       </aside>
     </div>
+    <div class="next"><p><b>Siguiente paso:</b> ver dónde está el grupo hoy con la IA (herramientas, nivel y para qué la usan).</p><a class="btn" href="#levantamiento">Siguiente: Levantamiento →</a></div>
   </section>
 
   <section class="view" id="v-levantamiento" aria-labelledby="t-lev">
     <h2 id="t-lev">Levantamiento: dónde está el grupo hoy</h2>
-    <p class="lead">Antes de diseñar el programa preguntamos qué herramientas usan, cuánto las usan y para qué. En el programa real cada persona responde una encuesta de cinco minutos; aquí está la versión rápida para el grupo.</p>
+    <p class="lead">En el programa real cada persona responde una encuesta de 5 minutos. Esta es la versión rápida, para el grupo.</p>
     <div class="grid2" style="margin-top:24px">
       <div class="panel" id="lev-form">
-        <div class="q"><h3>¿Qué herramientas de IA usan hoy?</h3><p>Marca todas las que correspondan.</p><div class="chips" id="q-tools"></div></div>
-        <div class="q"><h3>¿Cuánto la usan?</h3><p>Una respuesta para la dirección y otra para los equipos.</p>
+        <div class="q"><h3>¿Qué herramientas de IA usan hoy?</h3><div class="chips" id="q-tools"></div></div>
+        <div class="q"><h3>¿Cuánto la usan?</h3>
           <div class="lvl"><span>Dirección</span><div class="seg" id="q-ldir" role="group" aria-label="Nivel de uso de la dirección"></div></div>
           <div class="lvl"><span>Equipos</span><div class="seg" id="q-leq" role="group" aria-label="Nivel de uso de los equipos"></div></div>
-          <p class="lvl-help" id="lvl-help"></p></div>
-        <div class="q"><h3>¿Para qué la usan o querrían usarla?</h3><p>Esto decide qué se enseña.</p><div class="chips" id="q-uses"></div></div>
+          </div>
+        <div class="q"><h3>¿Para qué la usan o querrían usarla?</h3><div class="chips" id="q-uses"></div></div>
         <div class="q"><h3>¿Qué les preocupa?</h3><div class="chips" id="q-worries"></div></div>
         <button class="link" id="lev-clear" type="button">Limpiar respuestas</button>
       </div>
       <aside class="panel sticky" aria-live="polite">
-        <h3>Lo que nos dice</h3>
-        <p class="profile" id="lev-profile"></p>
-        <h3 style="margin-top:22px;font-size:17px">Lo que recomendamos enseñar</h3>
-        <ul class="out-list" id="lev-mods"></ul>
-        <div class="hint" id="lev-notes"></div>
-        <a class="btn" href="#programa" id="lev-apply" style="margin-top:20px">Armar el programa con esto</a>
+        <h3>Perfil del grupo</h3>
+        <div class="pf-tools" id="pf-tools"></div>
+        <div class="pf-lvls" id="pf-lvls"></div>
+        <h3 style="margin-top:24px">Qué enseñar</h3>
+        <div class="pf-cols" id="lev-mods"></div>
+        <ul class="pf-notes" id="lev-notes"></ul>
+        <a class="btn" href="#programa" id="lev-apply" style="margin-top:20px">Armar el programa con esto →</a>
         <p class="note">Respuestas de ejemplo: ajústenlas con lo que sepan del grupo.</p>
       </aside>
     </div>
@@ -351,6 +380,7 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
         <h3>Personas y acompañamiento</h3>
         <div class="prow"><span class="dot" style="--c:var(--sun)"></span><span class="nm">Dirección</span><span class="step"><button type="button" data-p="pdir" data-d="-1" aria-label="Una persona menos en dirección">−</button><span class="num" id="pdir"></span><button type="button" data-p="pdir" data-d="1" aria-label="Una persona más en dirección">+</button></span></div>
         <div class="prow"><span class="dot" style="--c:var(--leaf)"></span><span class="nm">Equipos</span><span class="step"><button type="button" data-p="peq" data-d="-1" aria-label="Una persona menos en equipos">−</button><span class="num" id="peq"></span><button type="button" data-p="peq" data-d="1" aria-label="Una persona más en equipos">+</button></span></div>
+        <p class="note" style="margin-top:6px">Vienen del Portafolio: los equipos son el total menos la dirección.</p>
         <div class="sl">
           <label for="meses"><span>Meses de acompañamiento</span><output id="meses-o" for="meses"></output></label>
           <input type="range" id="meses" min="0" max="6" step="1" value="3">
@@ -363,7 +393,7 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
         </div>
         <p class="note" id="g-cohort"></p>
         <div class="tl"><p class="note" style="margin:0 0 8px" id="g-weeks"></p><div class="tl-bar" id="tl-bar"></div><div class="tl-leg" id="tl-leg"></div></div>
-        <a class="btn" href="#valorizacion" style="margin-top:22px">Ver la valorización</a>
+        <a class="btn" href="#valorizacion" style="margin-top:22px">Siguiente: Valorización →</a>
       </aside>
     </div>
     <h3 style="margin-top:36px">Lo que recibe el fondo, además de la formación</h3>
@@ -409,6 +439,6 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
 
 <footer>Vista demostrativa preparada por Impulso Estratégico CX &amp; AI para Cehta Capital, diciembre de 2026. Las cifras son estimaciones con supuestos editables y las respuestas del levantamiento son de ejemplo.</footer>
 
-<script src="/cehta/app.55e9807068.js" defer></script>
+<script src="/cehta/app.573955c3cf.js" defer></script>
 </body>
 </html>

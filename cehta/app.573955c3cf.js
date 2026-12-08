@@ -22,25 +22,25 @@ const WORRIES=[['conf','Confidencialidad'],['cal','Calidad de las respuestas'],[
 /* tracks: dónde se puede tomar; req: obligatorio; use: lo activa ese uso; dirToo: el uso también lo activa en dirección; dirDef: recomendado siempre a la dirección */
 const GROUPS=[['base','Base · para todos','Lo primero, en cualquier nivel.'],['uso','Según lo que hace cada uno','Después de Fundamentos. Los elige el levantamiento.'],['dir','Solo dirección',''],['avz','Para avanzar','Para quien ya la usa en su trabajo. Deja al grupo autónomo.'],['cierre','Cierre','']];
 const MODS=[
- {id:'fund',g:'base',name:'Fundamentos: de preguntar a delegar',h:2,tracks:['dir','eq'],req:['dir','eq'],desc:'Cómo darle contexto a la IA, revisar lo que entrega y armar su primer asistente.'},
- {id:'seg',g:'base',name:'Uso seguro: qué información sí y cuál no',h:1,tracks:['dir','eq'],req:['dir','eq'],desc:'Patentes, datos de inversionistas y datos personales: qué herramienta para qué.'},
- {id:'niv',g:'base',lvl:'ini',name:'Nivelación: primeros pasos',h:2,tracks:['dir','eq'],desc:'Para quien casi no la usa: cuentas, primeras instrucciones y buenos hábitos. Se toma antes de Fundamentos.'},
- {id:'docs',g:'uso',name:'Documentos y redacción',h:2,tracks:['dir','eq'],use:'docs',desc:'Informes, cartas, actas y correos a partir de notas y plantillas.'},
- {id:'res',g:'uso',name:'Resúmenes e investigación',h:2,tracks:['dir','eq'],use:'res',dirToo:true,desc:'Leer bases, normas y estudios largos y quedarse con lo importante.'},
- {id:'pres',g:'uso',name:'Presentaciones',h:2,tracks:['dir','eq'],use:'pres',dirToo:true,desc:'De un documento a una presentación clara, con la estructura correcta.'},
- {id:'dis',g:'uso',name:'Diseño y material visual',h:2,tracks:['dir','eq'],use:'dis',desc:'Imágenes, diagramas y piezas simples sin depender de un diseñador.'},
- {id:'prop',g:'uso',name:'Propuestas comerciales',h:2,tracks:['dir','eq'],use:'prop',desc:'Propuestas adaptadas a cada cliente, desde una plantilla y los datos de la reunión.'},
- {id:'data',g:'uso',name:'Análisis de información y planillas',h:2,tracks:['dir','eq'],use:'data',desc:'Ordenar, cruzar y graficar datos de operación, laboratorio o ventas sin fórmulas complejas.'},
- {id:'proj',g:'uso',name:'Control de proyectos',h:2,tracks:['dir','eq'],use:'proj',desc:'Seguimiento de tareas, minutas y alertas a partir de reuniones y planillas.'},
- {id:'fondos',g:'uso',name:'Fondos públicos: postular y rendir',h:2,tracks:['dir','eq'],use:'fondos',desc:'Secciones de postulación, listas de anexos y rendiciones desde los respaldos.'},
- {id:'norma',g:'uso',name:'Normativa y cumplimiento',h:2,tracks:['dir','eq'],use:'norma',desc:'Ley REP, permisos, bonos de carbono y Empresa B: requisitos y borradores.'},
- {id:'rep',g:'dir',name:'Reportes al directorio y al fondo',h:2,tracks:['dir'],dirDef:true,desc:'El reporte mensual a partir de los avances de cada área o empresa.'},
- {id:'dec',g:'dir',name:'Decidir con IA',h:2,tracks:['dir'],dirDef:true,desc:'Análisis de propuestas, contratos y escenarios; preparar negociaciones y reuniones con inversionistas.'},
- {id:'gob',g:'dir',name:'Gobierno de IA: política del grupo y tablero',h:2,tracks:['dir'],req:['dir'],desc:'La política de uso común y el tablero de impacto que verá el fondo.'},
- {id:'agentes',g:'avz',lvl:'avz',name:'Asistentes propios y conectores',h:2,tracks:['dir','eq'],desc:'Asistentes con las instrucciones y documentos de cada área, conectados al correo, el calendario y las planillas.'},
- {id:'fin',g:'cierre',name:'Proyecto final: su proceso, resuelto y medido',h:2,tracks:['eq'],req:['eq'],desc:'Cada persona muestra su proceso resuelto y las horas que recupera.'}
+ {id:'fund',s:'Fundamentos',g:'base',name:'Fundamentos: de preguntar a delegar',h:2,tracks:['dir','eq'],req:['dir','eq'],desc:'Cómo darle contexto a la IA, revisar lo que entrega y armar su primer asistente.'},
+ {id:'seg',s:'Uso seguro',g:'base',name:'Uso seguro: qué información sí y cuál no',h:1,tracks:['dir','eq'],req:['dir','eq'],desc:'Patentes, datos de inversionistas y datos personales: qué herramienta para qué.'},
+ {id:'niv',s:'Nivelación',g:'base',lvl:'ini',name:'Nivelación: primeros pasos',h:2,tracks:['dir','eq'],desc:'Para quien casi no la usa: cuentas, primeras instrucciones y buenos hábitos. Se toma antes de Fundamentos.'},
+ {id:'docs',s:'Documentos',g:'uso',name:'Documentos y redacción',h:2,tracks:['dir','eq'],use:'docs',desc:'Informes, cartas, actas y correos a partir de notas y plantillas.'},
+ {id:'res',s:'Resúmenes',g:'uso',name:'Resúmenes e investigación',h:2,tracks:['dir','eq'],use:'res',dirToo:true,desc:'Leer bases, normas y estudios largos y quedarse con lo importante.'},
+ {id:'pres',s:'Presentaciones',g:'uso',name:'Presentaciones',h:2,tracks:['dir','eq'],use:'pres',dirToo:true,desc:'De un documento a una presentación clara, con la estructura correcta.'},
+ {id:'dis',s:'Diseño',g:'uso',name:'Diseño y material visual',h:2,tracks:['dir','eq'],use:'dis',desc:'Imágenes, diagramas y piezas simples sin depender de un diseñador.'},
+ {id:'prop',s:'Propuestas',g:'uso',name:'Propuestas comerciales',h:2,tracks:['dir','eq'],use:'prop',desc:'Propuestas adaptadas a cada cliente, desde una plantilla y los datos de la reunión.'},
+ {id:'data',s:'Análisis de datos',g:'uso',name:'Análisis de información y planillas',h:2,tracks:['dir','eq'],use:'data',desc:'Ordenar, cruzar y graficar datos de operación, laboratorio o ventas sin fórmulas complejas.'},
+ {id:'proj',s:'Proyectos',g:'uso',name:'Control de proyectos',h:2,tracks:['dir','eq'],use:'proj',desc:'Seguimiento de tareas, minutas y alertas a partir de reuniones y planillas.'},
+ {id:'fondos',s:'Fondos públicos',g:'uso',name:'Fondos públicos: postular y rendir',h:2,tracks:['dir','eq'],use:'fondos',desc:'Secciones de postulación, listas de anexos y rendiciones desde los respaldos.'},
+ {id:'norma',s:'Normativa',g:'uso',name:'Normativa y cumplimiento',h:2,tracks:['dir','eq'],use:'norma',desc:'Ley REP, permisos, bonos de carbono y Empresa B: requisitos y borradores.'},
+ {id:'rep',s:'Reportes',g:'dir',name:'Reportes al directorio y al fondo',h:2,tracks:['dir'],dirDef:true,desc:'El reporte mensual a partir de los avances de cada área o empresa.'},
+ {id:'dec',s:'Decidir con IA',g:'dir',name:'Decidir con IA',h:2,tracks:['dir'],dirDef:true,desc:'Análisis de propuestas, contratos y escenarios; preparar negociaciones y reuniones con inversionistas.'},
+ {id:'gob',s:'Gobierno de IA',g:'dir',name:'Gobierno de IA: política del grupo y tablero',h:2,tracks:['dir'],req:['dir'],desc:'La política de uso común y el tablero de impacto que verá el fondo.'},
+ {id:'agentes',s:'Asistentes propios',g:'avz',lvl:'avz',name:'Asistentes propios y conectores',h:2,tracks:['dir','eq'],desc:'Asistentes con las instrucciones y documentos de cada área, conectados al correo, el calendario y las planillas.'},
+ {id:'fin',s:'Proyecto final',g:'cierre',name:'Proyecto final: su proceso, resuelto y medido',h:2,tracks:['eq'],req:['eq'],desc:'Cada persona muestra su proceso resuelto y las horas que recupera.'}
 ];
-const DEF={cehta:3,revtech:5,trongkai:5,evoque:5,rho:5,dte:5,csl:5,hrs:3,cost:25000,pdir:9,peq:24,peqAuto:true,meses:3,adop:60,fx:1025,
+const DEF={cehta:3,revtech:5,trongkai:5,evoque:5,rho:5,dte:5,csl:5,hrs:3,costUF:1.5,pdir:9,peq:24,peqAuto:true,meses:3,adop:60,fx:1025,
   lev:{tools:['ChatGPT','Copilot'],ldir:1,leq:1,uses:['docs','res','prop','data','fondos'],worries:['conf','adop']},mods:null};
 
 const $=s=>document.querySelector(s);
@@ -59,12 +59,17 @@ document.addEventListener('keydown',e=>{if(e.key==='r'&&!(e.target.closest&&e.ta
 const clone=o=>JSON.parse(JSON.stringify(o));
 let heroDone=false;
 let S=clone(DEF);
-try{const k=JSON.parse(localStorage.getItem('cehta-v3')||'null');if(k&&typeof k==='object'){for(const x in DEF){if(x==='lev'||x==='mods')continue;if(typeof k[x]===typeof DEF[x])S[x]=k[x]}if(k.lev&&Array.isArray(k.lev.tools))S.lev=k.lev;if(k.mods&&typeof k.mods==='object')S.mods=k.mods}}catch(e){}
-const save=()=>{try{localStorage.setItem('cehta-v3',JSON.stringify(S))}catch(e){}};
+try{const k=JSON.parse(localStorage.getItem('cehta-v4')||'null');if(k&&typeof k==='object'){for(const x in DEF){if(x==='lev'||x==='mods')continue;if(typeof k[x]===typeof DEF[x])S[x]=k[x]}if(k.lev&&Array.isArray(k.lev.tools))S.lev=k.lev;if(k.mods&&typeof k.mods==='object')S.mods=k.mods}}catch(e){}
+const save=()=>{try{localStorage.setItem('cehta-v4',JSON.stringify(S))}catch(e){}};
 
 /* ---------- portafolio ---------- */
 const pplTotal=()=>ALL.reduce((a,c)=>a+S[c.id],0);
-const calc=()=>{const ppl=pplTotal();const week=ppl*S.hrs;const year=week*WEEKS;return{ppl,week,year,fte:week/JORNADA,val:year*S.cost}};
+/* costo hora en UF: el control pone 1,5 UF al centro (0,5 a 1,5 en la mitad izquierda, 1,5 a 4 en la derecha) */
+const costCLP=()=>Math.round(S.costUF*UF);
+const uf2pos=u=>u<=1.5?(u-0.5)/1*50:50+(u-1.5)/2.5*50;
+const pos2uf=p=>Math.round((p<=50?0.5+p/50*1:1.5+(p-50)/50*2.5)*10)/10;
+const nfu=new Intl.NumberFormat('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1});
+const calc=()=>{const ppl=pplTotal();const week=ppl*S.hrs;const year=week*WEEKS;return{ppl,week,year,fte:week/JORNADA,val:year*costCLP()}};
 const W=760,H=620,CX=380,CY=310,R=200;
 const pt=(r,a)=>[CX+r*Math.cos(a*Math.PI/180),CY+r*Math.sin(a*Math.PI/180)];
 const arc=(a0,a1)=>{const[x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
@@ -121,25 +126,24 @@ function levRender(){
   $('#q-tools').innerHTML=TOOLS.map(t=>`<button type="button" class="chip" data-tool="${esc(t)}" aria-pressed="${L.tools.includes(t)}">${esc(t)}</button>`).join('');
   const segHTML=key=>LEVELS.map(([n],i)=>`<button type="button" data-lvl="${key}" data-i="${i}" aria-pressed="${L[key]===i}">${esc(n)}</button>`).join('');
   $('#q-ldir').innerHTML=segHTML('ldir');$('#q-leq').innerHTML=segHTML('leq');
-  $('#lvl-help').textContent=`Dirección: ${LEVELS[L.ldir][1]} Equipos: ${LEVELS[L.leq][1]}`;
   $('#q-uses').innerHTML=USES.map(([id,n])=>`<button type="button" class="chip" data-use="${id}" aria-pressed="${L.uses.includes(id)}">${esc(n)}</button>`).join('');
   $('#q-worries').innerHTML=WORRIES.map(([id,n])=>`<button type="button" class="chip" data-worry="${id}" aria-pressed="${L.worries.includes(id)}">${esc(n)}</button>`).join('');
   const tools=L.tools.filter(t=>t!=='Ninguna');
-  const lvlD=i=>['casi no la usa','la usa para preguntas sueltas','ya la usa en su trabajo','ya le delega tareas'][i];
-  const lvlE=i=>['casi no la usan','la usan para preguntas sueltas','ya la usan en su trabajo','ya le delegan tareas'][i];
-  const list=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0];
-  $('#lev-profile').textContent=(tools.length?`Usan ${list(tools)}. `:'Hoy no usan herramientas de IA. ')+`La dirección ${lvlD(L.ldir)} y los equipos ${lvlE(L.leq)}.`+(L.uses.length?` Quieren aplicarla en ${L.uses.length} tipos de trabajo.`:' Falta marcar para qué la quieren usar.');
+  $('#pf-tools').innerHTML=tools.length?tools.map(t=>`<span>${esc(t)}</span>`).join(''):'<span>Sin herramientas de IA hoy</span>';
+  const bar=(lab,i,c)=>`<div class="pf-lvl"><span>${lab}</span><span class="bar" style="--c:${c}">${[1,2,3].map(k=>`<i class="${i>=k?'on':''}"></i>`).join('')}<b>${esc(LEVELS[i][0])}</b></span></div>`;
+  $('#pf-lvls').innerHTML=bar('Dirección',L.ldir,'var(--sun)')+bar('Equipos',L.leq,'var(--leaf)');
   const rec=recommend();
-  $('#lev-mods').innerHTML=MODS.filter(m=>rec[m.id].dir||rec[m.id].eq).map(m=>`<li><span style="flex:1">${esc(m.name)}</span>${rec[m.id].dir?'<span class="tag d">Dirección</span>':''}${rec[m.id].eq?'<span class="tag e">Equipos</span>':''}</li>`).join('');
+  const col=(t,lab,c)=>{const ms=MODS.filter(m=>rec[m.id][t]);return`<div><h4><span class="dot" style="--c:${c}"></span>${lab} <small>${ms.length} módulos</small></h4><div class="mchips">${ms.map(m=>`<span>${esc(m.s)}</span>`).join('')}</div></div>`};
+  $('#lev-mods').innerHTML=col('dir','Dirección','var(--sun)')+col('eq','Equipos','var(--leaf)');
   const notes=[];
-  const base=L.tools.includes('Copilot')?'Copilot, porque ya trabajan con Microsoft':L.tools.includes('Gemini')?'Gemini, porque ya trabajan con Google':tools.length?`${tools[0]}, que ya conocen`:'la herramienta que mejor calce con lo que ya tienen';
-  notes.push(`Herramienta base del programa: ${base}. Recomendamos licencias solo si se justifican.`);
-  if(L.worries.includes('conf'))notes.push('Por la confidencialidad, el módulo de uso seguro sube a 2 horas y la política del grupo se acuerda con la dirección.');
-  if(L.worries.includes('cal'))notes.push('Por la calidad, cada módulo enseña a revisar y corregir lo que entrega la IA antes de usarlo.');
-  if(L.worries.includes('tiempo'))notes.push('Por el tiempo, sesiones de 2 horas, una por semana, siempre con trabajo real del día a día.');
-  if(L.worries.includes('lic'))notes.push('Por las licencias, partimos con lo que ya tienen, incluidas las versiones gratuitas cuando protegen bien la información.');
-  if(L.worries.includes('adop'))notes.push('Para asegurar la adopción, recomendamos al menos 4 meses de acompañamiento y medir el avance en el tablero.');
-  $('#lev-notes').innerHTML=notes.map(n=>`<p>${esc(n)}</p>`).join('');
+  const base=L.tools.includes('Copilot')?'Copilot (ya trabajan con Microsoft)':L.tools.includes('Gemini')?'Gemini (ya trabajan con Google)':tools.length?`${tools[0]}, que ya conocen`:'la que mejor calce con lo que tienen';
+  notes.push(['Herramienta base',base]);
+  if(L.worries.includes('conf'))notes.push(['Confidencialidad','uso seguro de 2 h y política del grupo']);
+  if(L.worries.includes('cal'))notes.push(['Calidad','cada módulo enseña a revisar lo que entrega']);
+  if(L.worries.includes('tiempo'))notes.push(['Tiempo','una sesión de 2 h por semana, con trabajo real']);
+  if(L.worries.includes('lic'))notes.push(['Licencias','partimos con lo que ya tienen']);
+  if(L.worries.includes('adop'))notes.push(['Adopción','4 meses de acompañamiento y tablero']);
+  $('#lev-notes').innerHTML=notes.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
 }
 function applyLev(){
   S.mods=recommend();
@@ -195,7 +199,7 @@ function money(){
   const inv=cLev+cDir+cEq+cAc;
   const ppl=S.pdir+S.peq;
   const annualH=ppl*S.hrs*WEEKS*(S.adop/100);
-  const annualCLP=annualH*S.cost;
+  const annualCLP=annualH*costCLP();
   const invCLP=inv*S.fx;
   const m0=Math.ceil(g.endWeek/4.33);
   const monthly=annualCLP/12,monthlyH=annualH/12;
@@ -215,9 +219,9 @@ function valRender(){
     ['',v.payback?`mes ${v.payback}`:'—','en que el tiempo liberado iguala la inversión'],
     ['',`${nf1.format(v.mult)} veces`,'la inversión, en valor de tiempo liberado a 24 meses']
   ]:[
-    ['hi',`${nf.format(Math.round(v.hInv))} h`,'de formación del grupo, en total'],
+    ['hi',`${nf.format(Math.round(v.hInv))} h`,`de formación, sumando a las ${v.ppl} personas (≈ ${nf1.format(v.ppl?v.hInv/v.ppl:0)} h cada una)`],
     ['',`${nf.format(Math.round(g.fac+g.acompH))} h`,'de facilitación y acompañamiento de Impulso'],
-    ['',clpM(v.annualCLP),`al año en tiempo liberado (≈ ${ufs(v.annualCLP)})`],
+    ['',clpM(v.annualCLP),`al año en tiempo liberado, todo el grupo (≈ ${ufs(v.annualCLP)}). Por persona: ${clpM(v.ppl?v.annualCLP/v.ppl:0)}`],
     ['',v.paybackH?`mes ${v.paybackH}`:'—','en que las horas recuperadas igualan las invertidas']];
   $('#kpis').innerHTML=k.map(([c,n,l])=>`<div class="kpi ${c}"><span class="num">${esc(n)}</span><span>${esc(l)}</span></div>`).join('');
   const rows=pr?[
@@ -240,7 +244,7 @@ function valRender(){
   $('#bk').innerHTML=rows.map(r=>r[0]==='phase'?`<tr class="phase"><td colspan="2">${esc(r[1])}</td></tr>`:`<tr class="${r[0]}"><td>${esc(r[1])}${r[3]?`<br><span style="color:var(--faint);font-size:13.5px;font-weight:400">${esc(r[3])}</span>`:''}</td><td class="r num">${esc(r[2])}</td></tr>`).join('');
   $('#fx-row').style.display=pr?'':'none';
   $('#adop-o').textContent=S.adop+'%';$('#adop').value=S.adop;$('#fx').value=S.fx;
-  $('#val-note').textContent=(pr?'Valores referenciales, por validar. La propuesta formal se envía después del levantamiento. ':'')+`Supuestos: ${nfh.format(S.hrs)} horas recuperadas por persona a la semana (Reserva Federal de St. Louis, 2025: ver Portafolio) y $${nf.format(S.cost)} por hora, ${uf2(S.cost)}. Se cambian en Portafolio. El ahorro empieza al terminar la formación, en el mes ${v.m0}.`;
+  $('#val-note').textContent=(pr?'Valores referenciales, por validar. La propuesta formal se envía después del levantamiento. ':'')+`Supuestos: ${nfh.format(S.hrs)} horas recuperadas por persona a la semana (Reserva Federal de St. Louis, 2025: ver Portafolio) y ${nfu.format(S.costUF)} UF por hora ($${nf.format(costCLP())}). Se cambian en Portafolio. El ahorro empieza al terminar la formación, en el mes ${v.m0}.`;
   $('#ch-title').textContent=pr?'Valor del tiempo liberado contra la inversión':'Horas recuperadas contra horas invertidas';
   $('#ch-cap').textContent=pr?`Con ${S.adop}% de adopción, el grupo recupera ${nf.format(Math.round(v.annualH))} horas al año, unos ${clpM(v.annualCLP)}. Cada hora de formación devuelve ${nf1.format(v.hInv?v.annualH/v.hInv:0)} horas al año.`:`Con ${S.adop}% de adopción, el grupo recupera ${nf.format(Math.round(v.annualH))} horas al año, unos ${clpM(v.annualCLP)}. Cada hora de formación devuelve ${nf1.format(v.hInv?v.annualH/v.hInv:0)} horas al año, y a 24 meses el grupo recupera ${nf1.format(v.multH)} veces las horas que invirtió.`;
   drawChart(v);
@@ -284,9 +288,9 @@ function update(){
   $('#r-week').textContent=nf.format(Math.round(r.week));
   $('#r-year').textContent=nf.format(Math.round(r.year));
   $('#r-fte').textContent=nf1.format(r.fte);
-  $('#r-val').textContent=clpM(r.val);$('#r-val-l').textContent=`pesos al año en tiempo liberado (≈ ${ufs(r.val)})`;
-  $('#hrs-o').textContent=nfh.format(S.hrs)+' h';$('#cost-o').textContent='$'+nf.format(S.cost)+' · '+uf2(S.cost);
-  $('#hrs').value=S.hrs;$('#cost').value=S.cost;
+  $('#r-val').textContent=clpM(r.val);$('#r-val-l').textContent=`pesos al año, todo el grupo (≈ ${ufs(r.val)})`;
+  $('#hrs-o').textContent=nfh.format(S.hrs)+' h';$('#cost-o').textContent=nfu.format(S.costUF)+' UF · $'+nf.format(costCLP());
+  $('#hrs').value=S.hrs;$('#cost').value=Math.round(uf2pos(S.costUF));
   ALL.forEach(c=>{const o=document.querySelector(`[data-pv="${c.id}"]`);if(o)o.textContent=S[c.id]});
   if(heroDone)$('#hero-num').textContent=nf.format(Math.round(r.year));
   $('#hero-note').textContent=`Con ${r.ppl} personas que recuperan ${nfh.format(S.hrs)} horas a la semana. Supuestos editables en la vista Portafolio.`;
@@ -318,7 +322,7 @@ function heroCount(){
 $('#people').innerHTML=ALL.map(c=>`<div class="prow" data-row="${c.id}"><span class="dot" style="--c:${c.color}"></span><span class="nm">${esc(c.name)}</span><span class="step"><button type="button" data-d="-1" data-id="${c.id}" aria-label="Una persona menos en ${esc(c.name)}">−</button><span class="num" data-pv="${c.id}"></span><button type="button" data-d="1" data-id="${c.id}" aria-label="Una persona más en ${esc(c.name)}">+</button></span></div>`).join('');
 $('#people').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const id=b.dataset.id;S[id]=Math.max(0,Math.min(30,S[id]+Number(b.dataset.d)));update()});
 $('#hrs').addEventListener('input',e=>{S.hrs=Number(e.target.value);update()});
-$('#cost').addEventListener('input',e=>{S.cost=Number(e.target.value);update()});
+$('#cost').addEventListener('input',e=>{S.costUF=pos2uf(Number(e.target.value));update()});
 $('#reset').addEventListener('click',()=>{const keep={lev:S.lev,mods:S.mods};S=clone(DEF);S.lev=keep.lev;S.mods=keep.mods;update()});
 $('#legend').innerHTML=COS.map(c=>`<li><span class="dot" style="--c:${c.color}"></span>${esc(c.name)}</li>`).join('');
 
