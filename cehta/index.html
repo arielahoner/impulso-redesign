@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es" data-paleta="iecx">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cehta · Programa de IA</title>
+<link rel="preload" href="/cehta/fuentes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(/cehta/fuentes/schibsted-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(/cehta/fuentes/schibsted-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(/cehta/fuentes/schibsted-grotesk-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(/cehta/fuentes/schibsted-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:800;font-display:swap;src:url(/cehta/fuentes/schibsted-grotesk-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/cehta/fuentes/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/cehta/fuentes/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(/cehta/fuentes/ibm-plex-mono-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Variable";font-style:normal;font-weight:300 700;font-display:swap;src:url(/cehta/fuentes/inter-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk Variable";font-style:normal;font-weight:300 700;font-display:swap;src:url(/cehta/fuentes/space-grotesk-latin-wght-normal.woff2) format("woff2")}
+/* VOICE: sobria y precisa, como un directorio de fondo: cifras grandes, poco texto, nada de adornos.
+   IDEA: el portafolio como un circuito cerrado (economía circular): seis empresas en un anillo por el que circulan las horas recuperadas; de ahí sale un programa a medida y su retorno.
+   PICTURE: el anillo de seis arcos; en Programa, la línea de tiempo del programa; en Valorización, la curva de retorno contra la inversión.
+   COLOUR and TYPE: verde tinta #0E1B17 de fondo en ambos temas, hueso #E9EFEA, un color por sector (cobre, uva, mar, sol, arcilla, hoja); Schibsted Grotesk y IBM Plex Mono solo para cifras.
+   LAYOUT: barra superior con cinco vistas; cada vista es una composición de dos columnas que se apila bajo 900px. */
+:root{color-scheme:dark;--bg:#0E1B17;--bg2:#132520;--bg3:#1A302A;--line:#2B463D;--ink:#E9EFEA;--dim:#A9BBB2;--faint:#7F958A;--sun:#E7B640;--leaf:#6DBB78;--gain:#6DBB78;--gain-t:#9ED5A6;--top:rgba(14,27,23,.92);--on-ink:#3D5249;--pay-t:#F0D48F;--focus:#E7B640;--sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--head:var(--sans);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+/* Paleta Cehta (de cehtacapital.com: tinta #0E0A1C, morado #6427C4, lavanda #C9C2FF). Se activa con <html data-paleta="cehta">. */
+:root[data-paleta=cehta]{--bg:#0E0A1C;--bg2:#160F2E;--bg3:#211744;--line:#33285E;--ink:#F4F2FF;--dim:#BCB4E2;--faint:#8C84B6;--gain:#C9C2FF;--gain-t:#DCD7FF;--top:rgba(14,10,28,.92);--on-ink:#4A3F78}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:700;font-family:var(--head)}
+h1{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.2vw,40px);letter-spacing:-.015em}
+h3{font-size:20px}
+p{margin:0}
+.lead{color:var(--dim);font-size:17px;max-width:66ch;margin-top:12px}
+.note{color:var(--faint);font-size:13.5px;margin-top:14px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap;padding:14px max(4vw,16px);background:var(--top);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:-.01em}
+.brand span{color:var(--dim);font-size:14px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline:auto}
+.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--dim);font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.by{color:var(--faint);font-size:13px}
+a:focus-visible,button:focus-visible,input:focus-visible,.node:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+main{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,16px) 40px}
+.view{display:none}
+.view.on{display:block;animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--bg);border:0;font:600 16px/1 var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff;color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--dim)}
+.link{background:none;border:0;color:var(--dim);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+.fig{position:relative;width:100%;aspect-ratio:760/620}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* anillo */
+.track{fill:none;stroke:var(--line);stroke-width:1}
+.inner{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:2 7}
+.seg-base{fill:none;stroke-width:16;stroke-linecap:round;opacity:.26;stroke-dasharray:100 100}
+.seg-fill{fill:none;stroke-width:16;stroke-linecap:round;transition:stroke-dasharray .6s ease}
+.draw .seg-base,.draw .seg-fill{animation:draw 1.3s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i)*.12s)}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.node{cursor:pointer}
+.node circle{fill:var(--bg);stroke-width:3}
+.node:hover circle{fill:var(--bg3)}
+.nn{font:600 17px var(--mono);fill:var(--ink);text-anchor:middle}
+.lbl{font:600 17px var(--sans);fill:var(--ink)}
+.c-big{font:600 64px var(--mono);fill:var(--ink);text-anchor:middle;letter-spacing:-.02em}
+.c-mid{font:500 19px var(--sans);fill:var(--dim);text-anchor:middle}
+.c-sm{font:400 15px var(--sans);fill:var(--faint);text-anchor:middle}
+.part{fill:var(--ink)}
+.legend{display:none;list-style:none;padding:0;margin:12px 0 0;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--dim)}
+.legend li{display:flex;align-items:center;gap:8px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+/* inicio */
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center;min-height:min(72vh,640px)}
+.kicker{color:var(--dim);font-size:15px;margin-bottom:16px}
+.bignum{display:flex;flex-direction:column;margin:28px 0 6px}
+.bignum .num{font-size:clamp(48px,7vw,84px);font-weight:600;line-height:1;letter-spacing:-.03em}
+.bignum .unit{color:var(--dim);font-size:17px;margin-top:8px}
+.hero .btn{margin-top:26px}
+.steps3{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--dim);font-size:14.5px}
+.steps3 span{display:inline-flex;align-items:center;gap:8px}
+.steps3 b{font:600 13px var(--mono);width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+/* calculadora y paneles de resultado */
+.calc h3{margin-bottom:6px}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);border-radius:8px;transition:background .4s}
+.prow:last-child{border-bottom:0}
+.prow.flash{background:var(--bg3)}
+.prow .nm{font-size:15px}
+.step{display:flex;align-items:center;gap:2px}
+.step button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer;line-height:1}
+.step button:hover{border-color:var(--dim)}
+.step .num{width:38px;text-align:center;font-size:17px}
+.sl{margin-top:20px}
+.sl label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:15px;color:var(--dim)}
+.sl label span{flex:1 1 14em}
+.sl output{color:var(--ink);font-family:var(--mono);white-space:nowrap;flex:none;margin-left:auto}
+input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--ink);height:32px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin-top:14px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.results .num{display:block;font-size:clamp(24px,2.5vw,32px);font-weight:600;line-height:1.1}
+.results span:last-child{color:var(--dim);font-size:14px;line-height:1.35;display:block;margin-top:4px}
+/* chips de levantamiento */
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.q:first-of-type{padding-top:4px}
+.q:last-child{border-bottom:0}
+.q h3{font-size:17px}
+.q p{color:var(--faint);font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font:500 15px var(--sans);cursor:pointer}
+.chip:hover{color:var(--ink);border-color:var(--dim)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lvl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center;margin-top:12px}
+.lvl>span{color:var(--dim);font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:44px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--dim);font:500 13.5px/1.2 var(--sans);cursor:pointer;padding:6px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lvl-help{color:var(--faint);font-size:13.5px;margin-top:8px}
+.out-list{list-style:none;padding:0;margin:10px 0 0}
+.out-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.out-list li:last-child{border-bottom:0}
+.tag{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.tag.d{color:#F0D48F;border-color:rgba(231,182,64,.5)}
+.tag.e{color:#9ED5A6;border-color:rgba(109,187,120,.5)}
+.profile{font-size:17px;margin-top:6px}
+.hint{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);color:var(--dim);font-size:14.5px}
+.hint p+p{margin-top:6px}
+/* programa */
+.academy{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.academy .badge{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--dim);font-size:14px;padding:10px 10px;border-bottom:1px solid var(--line)}
+td{padding:15px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.mods td:first-child b{display:block;font-size:16px;line-height:1.3}
+.mods td:first-child small{display:block;color:var(--faint);font-size:14px;margin-top:6px;line-height:1.5;max-width:46ch}
+.mods tr.grp td{padding:26px 10px 9px;color:var(--dim);font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.mods tr.grp:first-child td{padding-top:6px}
+.mods tr.grp td span{display:block;text-transform:none;letter-spacing:0;font-weight:400;font-size:13.5px;color:var(--faint);margin-top:3px}
+.mods .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.mods .hm{display:none;color:var(--faint);font-family:var(--mono);font-size:13px;margin-left:6px}
+.mods td.h{white-space:nowrap;font-family:var(--mono);text-align:right;color:var(--dim)}
+.mods td.t{text-align:center;width:96px}
+.tg{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--faint);font-size:18px;cursor:pointer;display:inline-grid;place-items:center}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg:disabled{cursor:default;opacity:.75}
+.tg.na{border-style:dashed;opacity:.35;cursor:default}
+.sticky{position:sticky;top:92px}
+.tl{margin-top:18px}
+.tl-bar{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.tl-bar div{display:grid;place-items:center;font-size:12.5px;color:var(--bg);font-weight:600;white-space:nowrap;overflow:hidden;transition:flex-grow .5s}
+.tl-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13.5px;color:var(--dim)}
+.tl-leg span{display:inline-flex;align-items:center;gap:6px}
+.sq{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block}
+.deliv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.deliv div{padding:18px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.deliv b{display:block;font-size:17px;margin-bottom:6px}
+.deliv span{color:var(--dim);font-size:14.5px}
+/* valorización */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.kpi{padding:18px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.kpi .num{display:block;font-size:clamp(26px,2.8vw,36px);font-weight:600;line-height:1.05}
+.kpi span:last-child{display:block;color:var(--dim);font-size:14px;margin-top:6px;line-height:1.35}
+.kpi.hi{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kpi.hi span:last-child{color:var(--on-ink)}
+.chart{position:relative;height:360px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ax{stroke:var(--line);stroke-width:1}
+.axt{fill:var(--faint);font:13px var(--sans)}
+.cap{color:var(--dim);font-size:14.5px;margin-top:10px}
+.src{margin-top:14px;font-size:14px;color:var(--dim)}
+.src summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.src p{color:var(--faint);line-height:1.5}
+.steps3 a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:44px}
+.steps3 a:hover{color:var(--ink)}
+.bk td.r,.bk th.r{text-align:right;white-space:nowrap}
+.bk tr.sub td{color:var(--dim);font-size:14px;padding-top:4px}
+.bk tr.tot td{font-weight:700;border-top:1px solid var(--ink)}
+.bk .phase td{color:var(--faint);font-size:13.5px;padding-bottom:4px;padding-top:16px;border-bottom:0}
+.fx{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;font-size:15px;color:var(--dim)}
+.fx input{width:110px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px var(--mono);text-align:right}
+.cta{margin-top:36px;padding:clamp(22px,3vw,36px);border-radius:22px;background:var(--ink);color:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.cta h3{font-size:clamp(22px,2.4vw,30px)}
+.cta p{color:var(--on-ink);margin-top:8px}
+.cta .who{font-size:14.5px;text-align:right;color:var(--on-ink)}
+.cta .who b{color:var(--bg);display:block;font-size:17px}
+footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(--faint);font-size:13.5px;border-top:1px solid var(--line)}
+/* Acentos de marca Cehta */
+:root[data-paleta=cehta] .btn,:root[data-paleta=cehta] .nav a[aria-current=page],:root[data-paleta=cehta] .chip[aria-pressed=true],:root[data-paleta=cehta] .seg button[aria-pressed=true],:root[data-paleta=cehta] .tg[aria-pressed=true]{background:#C9C2FF;color:#0E0A1C;border-color:#C9C2FF}
+:root[data-paleta=cehta] .btn:hover{background:#fff}
+:root[data-paleta=cehta] .btn.ghost{background:transparent;color:var(--ink)}
+:root[data-paleta=cehta] .kpi.hi{background:#C9C2FF;border-color:#C9C2FF;color:#0E0A1C}
+:root[data-paleta=cehta] .kpi.hi span:last-child{color:#3B2D6B}
+:root[data-paleta=cehta] .cta{background:linear-gradient(120deg,#4C0F95,#6427C4);color:#fff}
+:root[data-paleta=cehta] .cta p,:root[data-paleta=cehta] .cta .who{color:rgba(255,255,255,.82)}
+:root[data-paleta=cehta] .cta .who b{color:#fff}
+:root[data-paleta=cehta] input[type=range]{accent-color:#C9C2FF}
+/* Paleta IECX (DESIGN.md de impulsoestrategicocx.com): blanco, Space Grotesk en títulos, Inter en texto, acento cobalto #0060B4, degradado cobalto → teal → cian, paneles "noche" #0F1C22. */
+:root[data-paleta=iecx]{color-scheme:light;--bg:#FFFFFF;--bg2:#F3F5F7;--bg3:#E8EEF4;--line:#E3E6EA;--ink:#15140F;--dim:#3B4046;--faint:#5F6670;--gain:#0060B4;--gain-t:#004F94;--top:rgba(255,255,255,.92);--on-ink:rgba(255,255,255,.82);--pay-t:#8A5A00;--focus:#0060B4;--sans:"Inter Variable","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Space Grotesk Variable","Space Grotesk",system-ui,sans-serif;--mono:"Space Grotesk Variable","Space Grotesk",system-ui,sans-serif}
+:root[data-paleta=iecx] h1,:root[data-paleta=iecx] h2,:root[data-paleta=iecx] h3{font-weight:600;letter-spacing:-.025em}
+:root[data-paleta=iecx] .btn,:root[data-paleta=iecx] .nav a[aria-current=page],:root[data-paleta=iecx] .chip[aria-pressed=true],:root[data-paleta=iecx] .seg button[aria-pressed=true],:root[data-paleta=iecx] .tg[aria-pressed=true]{background:#0060B4;color:#fff;border-color:#0060B4}
+:root[data-paleta=iecx] .btn:hover{background:#004F94;color:#fff}
+:root[data-paleta=iecx] .btn.ghost{background:transparent;color:var(--ink)}
+:root[data-paleta=iecx] .tg:disabled{opacity:.6}
+:root[data-paleta=iecx] .tag.d{color:#8A5A00;border-color:rgba(231,182,64,.75)}
+:root[data-paleta=iecx] .tag.e{color:#1E7A33;border-color:rgba(46,140,70,.5)}
+:root[data-paleta=iecx] .bignum .num{background:linear-gradient(90deg,#0060B4,#0084A8 55%,#009CC0);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-paleta=iecx] .kpi.hi{background:#0060B4;border-color:#0060B4;color:#fff}
+:root[data-paleta=iecx] .cta{background:#0F1C22;color:#E9EEF0}
+:root[data-paleta=iecx] .cta p,:root[data-paleta=iecx] .cta .who{color:#9FB3BB}
+:root[data-paleta=iecx] .cta .who b{color:#fff}
+:root[data-paleta=iecx] .tl-bar div{color:#15140F}
+:root[data-paleta=iecx] input[type=range]{accent-color:#0060B4}
+:root[data-paleta=iecx] .seg-base{opacity:.22}
+@media (max-width:900px){
+ .grid2,.hero{grid-template-columns:minmax(0,1fr)}
+ .hero{min-height:0}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .by{display:none}
+ .nav{margin-inline:0}
+ .sticky{position:static}
+}
+@media (max-width:600px){
+ .lbl{display:none}
+ .fig{aspect-ratio:1}
+ .legend{display:flex}
+ .deliv{grid-template-columns:minmax(0,1fr)}
+ .cta{grid-template-columns:minmax(0,1fr)}
+ .cta .who{text-align:left}
+ .nav a{padding:8px 10px;font-size:14px}
+ .lvl{grid-template-columns:minmax(0,1fr)}
+ .seg button{font-size:12.5px}
+ .mods td.t{width:48px;padding-inline:2px}
+ .mods th:nth-child(2),.mods td.h{display:none}
+ .mods th{font-size:12px;padding-inline:2px}
+ .mods th:nth-child(3),.mods th:nth-child(4){text-align:center}
+ .mods .hm{display:inline}
+ .tg{width:40px;height:40px}
+ table{font-size:14px}
+ .chart{height:300px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio"><strong>Cehta Capital</strong><span>Programa de IA</span></a>
+  <nav class="nav" aria-label="Vistas">
+    <a href="#inicio" data-v="inicio">Inicio</a>
+    <a href="#portafolio" data-v="portafolio">Portafolio</a>
+    <a href="#levantamiento" data-v="levantamiento">Levantamiento</a>
+    <a href="#programa" data-v="programa">Programa</a>
+    <a href="#valorizacion" data-v="valorizacion">Valorización</a>
+  </nav>
+  <div class="by">Preparado por Impulso Estratégico CX &amp; AI</div>
+</header>
+
+<main>
+  <section class="view" id="v-inicio" aria-labelledby="t-inicio">
+    <div class="hero">
+      <div>
+        <p class="kicker">Cehta Capital × Impulso Estratégico CX &amp; AI</p>
+        <h1 id="t-inicio">Cuánto del trabajo pesado del portafolio puede pasar a la IA</h1>
+        <p class="lead">Seis empresas muy distintas comparten el mismo trabajo pesado: fondos públicos, documentos técnicos, normativa y reportes al directorio. Esta vista lo pone en horas y arma, con ustedes, un programa de formación a la medida del grupo.</p>
+        <div class="bignum"><span class="num" id="hero-num">0</span><span class="unit">horas al año que el grupo podría recuperar</span></div>
+        <p class="note" id="hero-note"></p>
+        <div class="steps3"><a href="#levantamiento"><b>1</b>Levantamiento</a><a href="#programa"><b>2</b>Programa a medida</a><a href="#valorizacion"><b>3</b>Valorización y retorno</a></div>
+        <a class="btn" href="#portafolio">Entrar al portafolio</a>
+      </div>
+      <div class="fig" id="ring-hero"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-portafolio" aria-labelledby="t-port">
+    <div class="grid2">
+      <div>
+        <h2 id="t-port">El portafolio, en horas</h2>
+        <p class="lead">Cambia cuántas personas participarían en cada empresa y cuánto tiempo recupera cada una. El anillo y las cifras se mueven en vivo. Toca una empresa en el anillo para ajustar sus personas.</p>
+        <div class="fig" id="ring-main" style="margin-top:12px"></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <aside class="panel calc" aria-labelledby="t-sup">
+        <h3 id="t-sup">Lo que libera el grupo</h3>
+        <div class="results" aria-live="polite">
+          <div><span class="num" id="r-week"></span><span>horas a la semana</span></div>
+          <div><span class="num" id="r-year"></span><span>horas al año (46 semanas)</span></div>
+          <div><span class="num" id="r-fte"></span><span>personas a jornada completa de 42 horas</span></div>
+          <div><span class="num" id="r-val"></span><span id="r-val-l">pesos al año en tiempo liberado</span></div>
+        </div>
+        <h3 style="margin-top:26px">Supuestos</h3>
+        <p class="note" style="margin-top:4px">Personas que participarían en el programa</p>
+        <div id="people"></div>
+        <div class="sl">
+          <label for="hrs"><span>Horas que recupera cada persona a la semana</span><output id="hrs-o" for="hrs"></output></label>
+          <input type="range" id="hrs" min="1" max="6" step="0.5" value="3">
+          <details class="src"><summary>¿De dónde sale este supuesto?</summary><p>De la encuesta nacional de la Reserva Federal de St. Louis (Bick, Blandin y Deming, 2025). Quienes usan IA generativa en su trabajo ahorran en promedio el 5,4% de su jornada, unas 2,2 horas en una semana de 40. Entre quienes la usan todos los días, uno de cada tres ahorra 4 horas o más. El programa apunta al uso diario, por eso partimos en 3 horas. En la valorización solo cuenta el 60% del grupo (la adopción). Las cifras reales se miden antes y después.</p></details>
+        </div>
+        <div class="sl">
+          <label for="cost"><span>Lo que le cuesta al grupo una hora de trabajo (sueldo y cargas)</span><output id="cost-o" for="cost"></output></label>
+          <input type="range" id="cost" min="10000" max="60000" step="1000" value="25000">
+        </div>
+        <p class="note">Cifras ilustrativas con supuestos editables. Las reales se miden en el levantamiento, antes y después.</p>
+        <button class="link" id="reset" type="button">Volver a los valores iniciales</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-levantamiento" aria-labelledby="t-lev">
+    <h2 id="t-lev">Levantamiento: dónde está el grupo hoy</h2>
+    <p class="lead">Antes de diseñar el programa preguntamos qué herramientas usan, cuánto las usan y para qué. En el programa real cada persona responde una encuesta de cinco minutos; aquí está la versión rápida para el grupo.</p>
+    <div class="grid2" style="margin-top:24px">
+      <div class="panel" id="lev-form">
+        <div class="q"><h3>¿Qué herramientas de IA usan hoy?</h3><p>Marca todas las que correspondan.</p><div class="chips" id="q-tools"></div></div>
+        <div class="q"><h3>¿Cuánto la usan?</h3><p>Una respuesta para la dirección y otra para los equipos.</p>
+          <div class="lvl"><span>Dirección</span><div class="seg" id="q-ldir" role="group" aria-label="Nivel de uso de la dirección"></div></div>
+          <div class="lvl"><span>Equipos</span><div class="seg" id="q-leq" role="group" aria-label="Nivel de uso de los equipos"></div></div>
+          <p class="lvl-help" id="lvl-help"></p></div>
+        <div class="q"><h3>¿Para qué la usan o querrían usarla?</h3><p>Esto decide qué se enseña.</p><div class="chips" id="q-uses"></div></div>
+        <div class="q"><h3>¿Qué les preocupa?</h3><div class="chips" id="q-worries"></div></div>
+        <button class="link" id="lev-clear" type="button">Limpiar respuestas</button>
+      </div>
+      <aside class="panel sticky" aria-live="polite">
+        <h3>Lo que nos dice</h3>
+        <p class="profile" id="lev-profile"></p>
+        <h3 style="margin-top:22px;font-size:17px">Lo que recomendamos enseñar</h3>
+        <ul class="out-list" id="lev-mods"></ul>
+        <div class="hint" id="lev-notes"></div>
+        <a class="btn" href="#programa" id="lev-apply" style="margin-top:20px">Armar el programa con esto</a>
+        <p class="note">Respuestas de ejemplo: ajústenlas con lo que sepan del grupo.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-programa" aria-labelledby="t-prog">
+    <div class="academy"><h2 id="t-prog">Programa Impulso Estratégico Academy</h2><span class="badge">A la medida de Cehta Capital</span></div>
+    <p class="lead">Parte del levantamiento y se ajusta aquí: activa o quita módulos para la dirección y para los equipos. Las horas de formación y de acompañamiento se calculan solas.</p>
+    <div class="grid2" style="margin-top:24px">
+      <div class="panel" style="padding-inline:clamp(10px,1.6vw,20px)">
+        <table class="mods"><thead><tr><th>Módulo</th><th style="text-align:right">Horas</th><th style="text-align:center">Dirección</th><th style="text-align:center">Equipos</th></tr></thead><tbody id="mods"></tbody></table>
+      </div>
+      <aside class="panel sticky calc" aria-live="polite">
+        <h3>Personas y acompañamiento</h3>
+        <div class="prow"><span class="dot" style="--c:var(--sun)"></span><span class="nm">Dirección</span><span class="step"><button type="button" data-p="pdir" data-d="-1" aria-label="Una persona menos en dirección">−</button><span class="num" id="pdir"></span><button type="button" data-p="pdir" data-d="1" aria-label="Una persona más en dirección">+</button></span></div>
+        <div class="prow"><span class="dot" style="--c:var(--leaf)"></span><span class="nm">Equipos</span><span class="step"><button type="button" data-p="peq" data-d="-1" aria-label="Una persona menos en equipos">−</button><span class="num" id="peq"></span><button type="button" data-p="peq" data-d="1" aria-label="Una persona más en equipos">+</button></span></div>
+        <div class="sl">
+          <label for="meses"><span>Meses de acompañamiento</span><output id="meses-o" for="meses"></output></label>
+          <input type="range" id="meses" min="0" max="6" step="1" value="3">
+        </div>
+        <div class="results" style="border-bottom:0;padding-bottom:0;margin-top:20px">
+          <div><span class="num" id="g-hdir"></span><span>horas de formación por persona de la dirección</span></div>
+          <div><span class="num" id="g-heq"></span><span>horas de formación por persona de los equipos</span></div>
+          <div><span class="num" id="g-fac"></span><span id="g-fac-l">horas de facilitación</span></div>
+          <div><span class="num" id="g-acomp"></span><span>horas de acompañamiento</span></div>
+        </div>
+        <p class="note" id="g-cohort"></p>
+        <div class="tl"><p class="note" style="margin:0 0 8px" id="g-weeks"></p><div class="tl-bar" id="tl-bar"></div><div class="tl-leg" id="tl-leg"></div></div>
+        <a class="btn" href="#valorizacion" style="margin-top:22px">Ver la valorización</a>
+      </aside>
+    </div>
+    <h3 style="margin-top:36px">Lo que recibe el fondo, además de la formación</h3>
+    <div class="deliv">
+      <div><b>Mapa de IA del portafolio</b><span>Lo que dijo el levantamiento: herramientas, niveles y dónde están las horas en cada empresa.</span></div>
+      <div><b>Política de uso de IA del grupo</b><span>Qué información sí, cuál no y en qué herramienta: patentes, inversionistas y datos personales.</span></div>
+      <div><b>Tablero de impacto</b><span>Horas recuperadas y procesos resueltos por empresa, como el de la vista Portafolio, con datos reales.</span></div>
+      <div><b>Hoja de ruta</b><span>Los procesos que vale la pena automatizar por completo en cada empresa, en orden.</span></div>
+      <div><b>Formación continua</b><span>Después del programa, el grupo sigue en las clases abiertas semanales de Impulso AI, y el acompañamiento puede seguir mes a mes.</span></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-valorizacion" aria-labelledby="t-val">
+    <h2 id="t-val">Inversión y retorno</h2>
+    <p class="lead" id="val-lead"></p>
+    <div class="kpis" id="kpis" aria-live="polite"></div>
+    <div class="grid2" style="margin-top:24px">
+      <div class="panel">
+        <h3 id="ch-title"></h3>
+        <div class="chart" id="chart" style="margin-top:14px"></div>
+        <p class="cap" id="ch-cap"></p>
+      </div>
+      <aside class="panel calc">
+        <h3>Cómo se compone</h3>
+        <table class="bk"><tbody id="bk"></tbody></table>
+        <div class="sl">
+          <label for="adop"><span>Adopción esperada del grupo</span><output id="adop-o" for="adop"></output></label>
+          <input type="range" id="adop" min="30" max="100" step="5" value="60">
+        </div>
+        <div class="fx" id="fx-row"><label for="fx">Tipo de cambio (pesos por dólar)</label><input id="fx" type="number" inputmode="decimal" min="500" max="2000" step="1" value="1025"></div>
+        <p class="note" id="val-note"></p>
+      </aside>
+    </div>
+    <div class="cta">
+      <div>
+        <h3>Próximo paso: el levantamiento</h3>
+        <p>Con las respuestas reales de cada persona ajustamos el programa y enviamos la propuesta formal con fechas y valores, cuidando las vacaciones de enero y febrero.</p>
+      </div>
+      <div class="who"><b>Impulso Estratégico CX &amp; AI</b>impulsoestrategicocx.com</div>
+    </div>
+  </section>
+</main>
+
+<footer>Vista demostrativa preparada por Impulso Estratégico CX &amp; AI para Cehta Capital, diciembre de 2026. Las cifras son estimaciones con supuestos editables y las respuestas del levantamiento son de ejemplo.</footer>
+
+<script src="/cehta/app.55e9807068.js" defer></script>
+</body>
+</html>
