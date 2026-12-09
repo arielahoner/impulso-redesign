@@ -102,6 +102,8 @@ main{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,16px) 4
 .step button:disabled{opacity:.35;cursor:not-allowed}
 .step button:disabled:hover{border-color:var(--line)}
 .step .num{width:38px;text-align:center;font-size:17px}
+.step .sp{width:40px}
+.nm small.dim{color:var(--dim);font-size:13px}
 .sl{margin-top:20px}
 .sl label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:15px;color:var(--dim)}
 .sl label span{flex:1 1 14em}
@@ -382,8 +384,8 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
       <aside class="panel sticky calc" aria-live="polite">
         <h3>Personas y acompañamiento</h3>
         <div class="prow"><span class="dot" style="--c:var(--sun)"></span><span class="nm">Dirección</span><span class="step"><button type="button" data-p="pdir" data-d="-1" aria-label="Una persona menos en dirección">−</button><span class="num" id="pdir"></span><button type="button" data-p="pdir" data-d="1" aria-label="Una persona más en dirección">+</button></span></div>
-        <div class="prow"><span class="dot" style="--c:var(--leaf)"></span><span class="nm">Equipos</span><span class="step"><button type="button" data-p="peq" data-d="-1" aria-label="Una persona menos en equipos">−</button><span class="num" id="peq"></span><button type="button" data-p="peq" data-d="1" aria-label="Una persona más en equipos">+</button></span></div>
-        <p class="note" style="margin-top:6px">Vienen del Portafolio: los equipos son el total menos la dirección.</p>
+        <div class="prow"><span class="dot" style="--c:var(--leaf)"></span><span class="nm">Equipos <small class="dim">(el resto)</small></span><span class="step"><span class="num" id="peq"></span><span class="sp" aria-hidden="true"></span></span></div>
+        <p class="note" style="margin-top:6px">Total: <b id="ptot"></b>, las que pusiste en el <a href="#portafolio">Portafolio</a>. Para cambiar el total, vuelve allí; aquí eliges cuántas son de la dirección.</p>
         <div class="sl">
           <label for="meses"><span>Meses de acompañamiento</span><output id="meses-o" for="meses"></output></label>
           <input type="range" id="meses" min="0" max="6" step="1" value="3">
@@ -442,6 +444,6 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
 
 <footer>Vista demostrativa preparada por Impulso Estratégico CX &amp; AI para Cehta Capital, diciembre de 2026. Las cifras son estimaciones con supuestos editables y las respuestas del levantamiento son de ejemplo.</footer>
 
-<script src="/cehta/app.c3249c56f0.js" defer></script>
+<script src="/cehta/app.18f25ef2f6.js" defer></script>
 </body>
 </html>

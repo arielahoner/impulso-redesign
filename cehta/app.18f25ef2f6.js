@@ -189,7 +189,7 @@ function progRender(){
     return head+`<tr><td><b>${esc(m.name)}<span class="hm">${nfh.format(modH(m))} h</span></b><small>${esc(m.desc)}</small>${badges.length?`<span class="badges">${badges.join('')}</span>`:''}</td><td class="h">${nfh.format(modH(m))} h</td>${cell('dir')}${cell('eq')}</tr>`}).join('');
 }
 $('#mods').addEventListener('click',e=>{const b=e.target.closest('button.tg');if(!b||b.disabled)return;const m=b.dataset.mod,t=b.dataset.track;S.mods[m]=S.mods[m]||{dir:false,eq:false};S.mods[m][t]=!S.mods[m][t];progRender();update()});
-document.querySelector('#v-programa aside').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const k=b.dataset.p;S[k]=Math.max(0,Math.min(80,S[k]+Number(b.dataset.d)));if(k==='pdir')S.pdirW=S.pdir;if(k==='peq')S.peqAuto=false;update()});
+document.querySelector('#v-programa aside').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const k=b.dataset.p;S[k]=Math.max(0,Math.min(80,S[k]+Number(b.dataset.d)));if(k==='pdir')S.pdirW=S.pdir;update()});
 $('#meses').addEventListener('input',e=>{S.meses=Number(e.target.value);update()});
 
 /* ---------- valorización ---------- */
@@ -282,7 +282,7 @@ function update(){
   const r=calc();
   if(S.pdirW==null)S.pdirW=S.pdir;
   S.pdir=Math.min(S.pdirW,r.ppl);
-  S.peq=S.peqAuto?Math.max(0,r.ppl-S.pdir):Math.min(S.peq,Math.max(0,r.ppl-S.pdir));
+  S.peq=Math.max(0,r.ppl-S.pdir);
   rings.forEach(ring=>{
     COS.forEach(c=>{ring.el.querySelector(`[data-fill="${c.id}"]`).style.strokeDasharray=`${Math.min(100,S[c.id]/12*100).toFixed(1)} 100`;ring.el.querySelector(`[data-n="${c.id}"]`).textContent=S[c.id]});
     setParts(ring,Math.max(6,Math.min(60,Math.round(r.week/3))));
@@ -300,8 +300,8 @@ function update(){
   /* programa */
   const g=prog();
   $('#pdir').textContent=S.pdir;$('#peq').textContent=S.peq;
-  document.querySelectorAll('#v-programa [data-p][data-d="1"]').forEach(b=>{b.disabled=S.pdir+(b.dataset.p==='peq'?S.peq:(S.peqAuto?0:S.peq))>=r.ppl});
-  document.querySelectorAll('#v-programa [data-p][data-d="-1"]').forEach(b=>{b.disabled=S[b.dataset.p]<=0});
+  $('#v-programa [data-p="pdir"][data-d="1"]').disabled=S.pdir>=r.ppl;$('#v-programa [data-p="pdir"][data-d="-1"]').disabled=S.pdir<=0;
+  $('#ptot').textContent=r.ppl===1?'1 persona':r.ppl+' personas';
   $('#meses').value=S.meses;$('#meses-o').textContent=S.meses===1?'1 mes':`${S.meses} meses`;
   $('#g-hdir').textContent=nfh.format(g.hdP);$('#g-heq').textContent=nfh.format(g.heP);
   $('#g-fac').textContent=nfh.format(g.fac);$('#g-fac-l').textContent=`horas de facilitación (${g.gd} ${g.gd===1?'grupo':'grupos'} de dirección, ${g.ge} de equipos)`;
