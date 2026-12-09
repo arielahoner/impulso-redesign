@@ -99,6 +99,8 @@ main{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,16px) 4
 .step{display:flex;align-items:center;gap:2px}
 .step button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer;line-height:1}
 .step button:hover{border-color:var(--dim)}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step button:disabled:hover{border-color:var(--line)}
 .step .num{width:38px;text-align:center;font-size:17px}
 .sl{margin-top:20px}
 .sl label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:15px;color:var(--dim)}
@@ -169,6 +171,7 @@ tr:last-child td{border-bottom:0}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
 .kpi{padding:18px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
 .kpi .num{display:block;font-size:clamp(26px,2.8vw,36px);font-weight:600;line-height:1.05}
+.kpi .num small{font-size:.55em;font-weight:500;white-space:nowrap}
 .kpi span:last-child{display:block;color:var(--dim);font-size:14px;margin-top:6px;line-height:1.35}
 .kpi.hi{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .kpi.hi span:last-child{color:var(--on-ink)}
@@ -320,7 +323,7 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
           <div><span class="num" id="r-week"></span><span>horas a la semana</span></div>
           <div><span class="num" id="r-year"></span><span>horas al año (46 semanas)</span></div>
           <div><span class="num" id="r-fte"></span><span>personas a jornada completa de 42 horas</span></div>
-          <div><span class="num" id="r-val"></span><span id="r-val-l">pesos al año, todo el grupo</span></div>
+          <div><span class="num" id="r-val"></span><span id="r-val-l">pesos al año si todo el grupo la usa</span></div>
         </div>
         <h3 style="margin-top:26px">Supuestos</h3>
         <p class="note" style="margin-top:4px">Personas que participarían en el programa</p>
@@ -335,7 +338,7 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
           <input type="range" id="cost" min="0" max="100" step="1" value="50" aria-describedby="cost-ticks">
           <div class="ticks" id="cost-ticks"><span>0,5 UF</span><span>1,5 UF</span><span>4 UF</span></div>
         </div>
-        <p class="flow"><b>Esto se usa más adelante:</b> las personas pasan al Programa y las horas y el costo, a la Valorización.</p>
+        <p class="flow"><b>Esto se usa más adelante:</b> las personas pasan al Programa y las horas y el costo, a la Valorización. Allí se cuenta solo la adopción esperada (<span id="flow-adop">60</span>%), por eso la cifra baja.</p>
         <button class="link" id="reset" type="button">Volver a los valores iniciales</button>
       </aside>
     </div>
@@ -407,7 +410,7 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
   </section>
 
   <section class="view" id="v-valorizacion" aria-labelledby="t-val">
-    <h2 id="t-val">Inversión y retorno</h2>
+    <h2 id="t-val">Valorización: esfuerzo e impacto</h2>
     <p class="lead" id="val-lead"></p>
     <div class="kpis" id="kpis" aria-live="polite"></div>
     <div class="grid2" style="margin-top:24px">
@@ -439,6 +442,6 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;color:var(
 
 <footer>Vista demostrativa preparada por Impulso Estratégico CX &amp; AI para Cehta Capital, diciembre de 2026. Las cifras son estimaciones con supuestos editables y las respuestas del levantamiento son de ejemplo.</footer>
 
-<script src="/cehta/app.573955c3cf.js" defer></script>
+<script src="/cehta/app.c3249c56f0.js" defer></script>
 </body>
 </html>

@@ -40,7 +40,7 @@ const MODS=[
  {id:'agentes',s:'Asistentes propios',g:'avz',lvl:'avz',name:'Asistentes propios y conectores',h:2,tracks:['dir','eq'],desc:'Asistentes con las instrucciones y documentos de cada área, conectados al correo, el calendario y las planillas.'},
  {id:'fin',s:'Proyecto final',g:'cierre',name:'Proyecto final: su proceso, resuelto y medido',h:2,tracks:['eq'],req:['eq'],desc:'Cada persona muestra su proceso resuelto y las horas que recupera.'}
 ];
-const DEF={cehta:3,revtech:5,trongkai:5,evoque:5,rho:5,dte:5,csl:5,hrs:3,costUF:1.5,pdir:9,peq:24,peqAuto:true,meses:3,adop:60,fx:1025,
+const DEF={cehta:3,revtech:5,trongkai:5,evoque:5,rho:5,dte:5,csl:5,hrs:3,costUF:1.5,pdir:9,pdirW:9,peq:24,peqAuto:true,meses:3,adop:60,fx:1025,
   lev:{tools:['ChatGPT','Copilot'],ldir:1,leq:1,uses:['docs','res','prop','data','fondos'],worries:['conf','adop']},mods:null};
 
 const $=s=>document.querySelector(s);
@@ -49,8 +49,8 @@ const nf=new Intl.NumberFormat('es-CL');
 const nf1=new Intl.NumberFormat('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1});
 const nfh=new Intl.NumberFormat('es-CL',{maximumFractionDigits:2});
 const usd=v=>'US$ '+nf.format(Math.round(v));
-const clpM=v=>v>=1e6?'$'+nf1.format(v/1e6)+' M':'$'+nf.format(Math.round(v));
-const ufs=v=>nf.format(Math.round(v/UF))+' UF';
+const clpM=v=>v>=1e8?'$'+nf.format(Math.round(v/1e6))+'\u00a0M':v>=1e6?'$'+nf1.format(v/1e6)+'\u00a0M':'$'+nf.format(Math.round(v));
+const ufs=v=>nf.format(Math.round(v/UF))+'\u00a0UF';
 const uf2=v=>new Intl.NumberFormat('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v/UF)+' UF';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let fast=reduce||/[?&]rapido/.test(location.search);
@@ -189,7 +189,7 @@ function progRender(){
     return head+`<tr><td><b>${esc(m.name)}<span class="hm">${nfh.format(modH(m))} h</span></b><small>${esc(m.desc)}</small>${badges.length?`<span class="badges">${badges.join('')}</span>`:''}</td><td class="h">${nfh.format(modH(m))} h</td>${cell('dir')}${cell('eq')}</tr>`}).join('');
 }
 $('#mods').addEventListener('click',e=>{const b=e.target.closest('button.tg');if(!b||b.disabled)return;const m=b.dataset.mod,t=b.dataset.track;S.mods[m]=S.mods[m]||{dir:false,eq:false};S.mods[m][t]=!S.mods[m][t];progRender();update()});
-document.querySelector('#v-programa aside').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const k=b.dataset.p;S[k]=Math.max(0,Math.min(80,S[k]+Number(b.dataset.d)));if(k==='peq')S.peqAuto=false;update()});
+document.querySelector('#v-programa aside').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const k=b.dataset.p;S[k]=Math.max(0,Math.min(80,S[k]+Number(b.dataset.d)));if(k==='pdir')S.pdirW=S.pdir;if(k==='peq')S.peqAuto=false;update()});
 $('#meses').addEventListener('input',e=>{S.meses=Number(e.target.value);update()});
 
 /* ---------- valorización ---------- */
@@ -200,6 +200,7 @@ function money(){
   const ppl=S.pdir+S.peq;
   const annualH=ppl*S.hrs*WEEKS*(S.adop/100);
   const annualCLP=annualH*costCLP();
+  const potCLP=ppl*S.hrs*WEEKS*costCLP();
   const invCLP=inv*S.fx;
   const m0=Math.ceil(g.endWeek/4.33);
   const monthly=annualCLP/12,monthlyH=annualH/12;
@@ -207,11 +208,11 @@ function money(){
   const payback=monthly>0?m0+Math.ceil(invCLP/monthly):null;
   const paybackH=monthlyH>0?m0+Math.ceil(hInv/monthlyH):null;
   const cum24=Math.max(0,24-m0)*monthly,cum24H=Math.max(0,24-m0)*monthlyH;
-  return{g,cDir,cEq,cAc,cLev,inv,ppl,annualH,annualCLP,invCLP,m0,monthly,monthlyH,hInv,payback,paybackH,cum24,cum24H,mult:invCLP>0?cum24/invCLP:0,multH:hInv>0?cum24H/hInv:0};
+  return{g,cDir,cEq,cAc,cLev,inv,ppl,annualH,annualCLP,potCLP,invCLP,m0,monthly,monthlyH,hInv,payback,paybackH,cum24,cum24H,mult:invCLP>0?cum24/invCLP:0,multH:hInv>0?cum24H/hInv:0};
 }
 function valRender(){
   const v=money(),g=v.g,pr=MOSTRAR_PRECIO;
-  $('#t-val').textContent=pr?'Inversión y retorno':'Esfuerzo e impacto';
+  $('#t-val').textContent=pr?'Valorización: inversión y retorno':'Valorización: esfuerzo e impacto';
   $('#val-lead').textContent=pr?'Lo que cuesta el programa configurado, comparado con el valor del tiempo que devuelve al grupo en el horizonte de dos años de Cehta.':'Lo que el programa le pide al grupo en horas, comparado con el tiempo que le devuelve en el horizonte de dos años de Cehta. La propuesta económica se envía después del levantamiento.';
   const k=pr?[
     ['hi',usd(v.inv),`inversión estimada, una vez (≈ ${clpM(v.invCLP)})`],
@@ -219,11 +220,11 @@ function valRender(){
     ['',v.payback?`mes ${v.payback}`:'—','en que el tiempo liberado iguala la inversión'],
     ['',`${nf1.format(v.mult)} veces`,'la inversión, en valor de tiempo liberado a 24 meses']
   ]:[
-    ['hi',`${nf.format(Math.round(v.hInv))} h`,`de formación, sumando a las ${v.ppl} personas (≈ ${nf1.format(v.ppl?v.hInv/v.ppl:0)} h cada una)`],
-    ['',`${nf.format(Math.round(g.fac+g.acompH))} h`,'de facilitación y acompañamiento de Impulso'],
-    ['',clpM(v.annualCLP),`al año en tiempo liberado, todo el grupo (≈ ${ufs(v.annualCLP)}). Por persona: ${clpM(v.ppl?v.annualCLP/v.ppl:0)}`],
-    ['',v.paybackH?`mes ${v.paybackH}`:'—','en que las horas recuperadas igualan las invertidas']];
-  $('#kpis').innerHTML=k.map(([c,n,l])=>`<div class="kpi ${c}"><span class="num">${esc(n)}</span><span>${esc(l)}</span></div>`).join('');
+    ['hi',clpM(v.annualCLP),`en tiempo liberado para todo el grupo, con ${S.adop}% de adopción (≈\u00a0${ufs(v.annualCLP)}). Si todos la usan: ${clpM(v.potCLP)}`,'al año'],
+    ['',v.paybackH?`mes ${v.paybackH}`:'—','en que las horas recuperadas igualan las invertidas'],
+    ['',`${nf.format(Math.round(v.hInv))} h`,`de formación, sumando a las ${v.ppl} personas (≈ ${nf1.format(v.ppl?v.hInv/v.ppl:0)} h cada una)`],
+    ['',clpM(v.ppl?v.annualCLP/v.ppl:0),'al año por persona, en tiempo liberado']];
+  $('#kpis').innerHTML=k.map(([c,n,l,suf])=>`<div class="kpi ${c}"><span class="num">${esc(n)}${suf?` <small>${esc(suf)}</small>`:''}</span><span>${esc(l)}</span></div>`).join('');
   const rows=pr?[
     ['phase','Fase 1 · levantamiento y dirección'],
     ['','Levantamiento y diagnóstico',usd(v.cLev),'Encuesta a todo el grupo, entrevistas y mapa de IA'],
@@ -279,7 +280,9 @@ $('#fx').addEventListener('input',e=>{const n=Number(e.target.value);if(n>=500&&
 /* ---------- actualizar todo ---------- */
 function update(){
   const r=calc();
-  if(S.peqAuto)S.peq=Math.max(0,r.ppl-S.pdir);
+  if(S.pdirW==null)S.pdirW=S.pdir;
+  S.pdir=Math.min(S.pdirW,r.ppl);
+  S.peq=S.peqAuto?Math.max(0,r.ppl-S.pdir):Math.min(S.peq,Math.max(0,r.ppl-S.pdir));
   rings.forEach(ring=>{
     COS.forEach(c=>{ring.el.querySelector(`[data-fill="${c.id}"]`).style.strokeDasharray=`${Math.min(100,S[c.id]/12*100).toFixed(1)} 100`;ring.el.querySelector(`[data-n="${c.id}"]`).textContent=S[c.id]});
     setParts(ring,Math.max(6,Math.min(60,Math.round(r.week/3))));
@@ -288,7 +291,7 @@ function update(){
   $('#r-week').textContent=nf.format(Math.round(r.week));
   $('#r-year').textContent=nf.format(Math.round(r.year));
   $('#r-fte').textContent=nf1.format(r.fte);
-  $('#r-val').textContent=clpM(r.val);$('#r-val-l').textContent=`pesos al año, todo el grupo (≈ ${ufs(r.val)})`;
+  $('#r-val').textContent=clpM(r.val);$('#r-val-l').textContent=`pesos al año si todo el grupo la usa (≈ ${ufs(r.val)})`;$('#flow-adop').textContent=S.adop;
   $('#hrs-o').textContent=nfh.format(S.hrs)+' h';$('#cost-o').textContent=nfu.format(S.costUF)+' UF · $'+nf.format(costCLP());
   $('#hrs').value=S.hrs;$('#cost').value=Math.round(uf2pos(S.costUF));
   ALL.forEach(c=>{const o=document.querySelector(`[data-pv="${c.id}"]`);if(o)o.textContent=S[c.id]});
@@ -297,6 +300,8 @@ function update(){
   /* programa */
   const g=prog();
   $('#pdir').textContent=S.pdir;$('#peq').textContent=S.peq;
+  document.querySelectorAll('#v-programa [data-p][data-d="1"]').forEach(b=>{b.disabled=S.pdir+(b.dataset.p==='peq'?S.peq:(S.peqAuto?0:S.peq))>=r.ppl});
+  document.querySelectorAll('#v-programa [data-p][data-d="-1"]').forEach(b=>{b.disabled=S[b.dataset.p]<=0});
   $('#meses').value=S.meses;$('#meses-o').textContent=S.meses===1?'1 mes':`${S.meses} meses`;
   $('#g-hdir').textContent=nfh.format(g.hdP);$('#g-heq').textContent=nfh.format(g.heP);
   $('#g-fac').textContent=nfh.format(g.fac);$('#g-fac-l').textContent=`horas de facilitación (${g.gd} ${g.gd===1?'grupo':'grupos'} de dirección, ${g.ge} de equipos)`;
